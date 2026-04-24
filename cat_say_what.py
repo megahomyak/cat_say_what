@@ -6,19 +6,12 @@ word_ns = {
 }
 
 text = sys.stdin.read()
-words_set = set(re.findall(r'[a-z]+', text.lower()))
+words = set(re.findall(r'[a-z]+', text.lower()))
 
 def get_n(word):
     word_normalized = simplemma.lemmatize(word, lang="en")
-    return word_ns.get(word_normalized)
+    return word_ns.get(word_normalized, float("+inf"))
 
-words_present = []
-for word in words_set:
-    if get_n(word) is None:
-        print(word, "- NOT FOUND")
-    else:
-        words_present.append(word)
-words_ordered = sorted(words_present, key=get_n)
-
-for word in words_ordered:
-    print(word, "-", get_n(word))
+for word in sorted(words, key=get_n):
+    n = get_n(word)
+    print(word, "-", "UNKNOWN" if n == float("+inf") else n)

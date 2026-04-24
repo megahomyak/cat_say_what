@@ -18,7 +18,7 @@ for word in words_set:
         print(word, "- NOT FOUND")
     else:
         words_present.append(word)
-words_ordered = sorted(words_present, key=get_n, reverse=True)
+words_ordered = sorted(words_present, key=get_n)
 
 for word in words_ordered:
     print(word, "-", get_n(word))
